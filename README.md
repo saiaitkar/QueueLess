@@ -175,3 +175,17 @@ Socket.IO events: clients emit `center:join` / `center:leave` with a center id; 
 ![CodeZero](screenshots/code0gitree.png)
 ![CodeZero](screenshots/code0functions.png)
 ![CodeZero](screenshots/code0graph.png)
+
+### AI Development and tasks using Code0  
+
+I used CodeZero to:
+- bring the QueueLess project into my workspace
+- search for key functions
+- explore the codebase structure
+- get instant explanations via the chat 
+
+Tasks:
+- Adding the saiaitkar/queueless repository to the CodeZero graph so I could view its structure and dependencies.
+- Searching the codebase for the bookToken function to locate its implementation in backend/controllers/tokenController.js.
+- Reading backend/services/queueService.js to understand how token positions and wait‑time estimates are calculated.
+- Using the CodeZero chat to ask about how the display board receives token:called events and getting an immediate explanation of the socket flow.
