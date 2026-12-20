@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Barlow", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+
+  --color-paper: #f6f7f5;
+  --color-ink: #17212b;
+  --color-ink-soft: #4b5763;
+  --color-ink-faint: #7a858f;
+  --color-line: #dce1de;
+
+  /* Signage green: the primary colour */
+  --color-signal: #0f6b52;
+  --color-signal-dark: #0a5240;
+  --color-signal-tint: #e3f1ea;
+
+  /* The "you're being called" colour */
+  --color-amber: #f4a300;
+  --color-amber-tint: #fff3d6;
+
+  --color-danger: #b93626;
+  --color-danger-tint: #fbe8e5;
+
+  /* Display board */
+  --color-board: #0d1915;
+  --color-board-panel: #13231d;
+  --color-led: #ffb31a;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  /* Use as className="btn btn-primary" */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-signal text-white hover:bg-signal-dark;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:border-ink-faint;
+  }
+  .btn-ghost {
+    @apply text-ink-soft hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-danger {
+    @apply border border-danger/30 bg-white text-danger hover:bg-danger-tint;
+  }
+  .btn-amber {
+    @apply bg-amber text-ink hover:brightness-95;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-line bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-ink-faint focus:border-signal focus:ring-2 focus:ring-signal/20 focus:outline-none;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-white;
+  }
+
+  .table-head {
+    @apply border-b border-line px-4 py-2.5 text-left text-sm font-semibold text-ink-soft;
+  }
+  .table-cell {
+    @apply border-b border-line/70 px-4 py-3 align-middle text-[15px];
+  }
+}
+
+/* ------------------------------------------------------------------
+   Token slip: looks like the paper token printed at a counter,
+   with a dashed tear line and two punched notches.
+------------------------------------------------------------------- */
+.slip {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgb(23 33 43 / 0.1),
+    0 10px 24px -8px rgb(23 33 43 / 0.16);
+}
+
+.slip-tear {
+  position: relative;
+  margin: 0 14px;
+  border-top: 2px dashed var(--color-line);
+}
+
+.slip-tear::before,
+.slip-tear::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--slip-bg, var(--color-paper));
+}
+
+.slip-tear::before {
+  left: -25px;
+}
+
+.slip-tear::after {
+  right: -25px;
+}
+
+/* ------------------------------------------------------------------
+   Display board: LED-style digits with a faint dot-matrix texture
+------------------------------------------------------------------- */
+.led {
+  color: var(--color-led);
+  text-shadow: 0 0 18px rgb(255 179 26 / 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.board-texture {
+  background-color: var(--color-board);
+  background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+
+@keyframes flash-in {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes blink-led {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-flash-in {
+  animation: flash-in 220ms ease-out;
+}
+
+.animate-blink {
+  animation: blink-led 1s ease-in-out 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flash-in,
+  .animate-blink {
+    animation: none;
+  }
+}
