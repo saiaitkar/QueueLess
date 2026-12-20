@@ -1,20 +1,26 @@
 # QueueLess
 
+## Description 
+
 Book a queue token from your phone, watch your place in line live, and get an alert when a counter calls your number.
+
+## Features and Functionality
 
 - **Customers** pick a service center and a service, book a token (e.g. `G-004`), see their position and estimated wait update live, cancel if needed, and get a full-screen alert, a chime and a browser notification when they are called.
 - **Staff** use the counter console to call the next token, start serving, complete, call again, or mark a no-show.
 - **Display board** (`/display/<centerId>`) is a full-screen "Now serving" screen for a TV in the waiting area. It reads each called number aloud.
 - **Admins** manage service centers, services, counters and staff accounts, and see today's numbers (tokens, waiting, served, average wait) plus recent activity.
 
+## Technologies used
+
 Built with React 19 + Vite + Tailwind CSS 4 on the frontend, Node + Express 5 + MongoDB (Mongoose) + Socket.IO on the backend.
 
-## Requirements
+## Requirements - Setup and installation instructions
 
 - Node.js **20.19 or newer** (`node -v` to check)
 - A MongoDB database: MongoDB Atlas (already set in `backend/.env`) or MongoDB installed locally
 
-## Run it (development)
+## Instructions to run application
 
 From the `QueueLess` folder:
 
@@ -92,7 +98,7 @@ Open **http://localhost:5000**. To use it from a phone on the same Wi-Fi, open `
 - Tokens still waiting at midnight are closed as *Expired*.
 - Every completed, missed and cancelled token is recorded in service history for the admin dashboard.
 
-## Project structure
+## Project structure - Application Architecture
 
 ```
 QueueLess/
