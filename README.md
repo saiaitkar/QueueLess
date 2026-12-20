@@ -184,8 +184,43 @@ I used CodeZero to:
 - explore the codebase structure
 - get instant explanations via the chat 
 
-Tasks:
-- Adding the saiaitkar/queueless repository to the CodeZero graph so I could view its structure and dependencies.
-- Searching the codebase for the bookToken function to locate its implementation in backend/controllers/tokenController.js.
-- Reading backend/services/queueService.js to understand how token positions and wait‑time estimates are calculated.
-- Using the CodeZero chat to ask about how the display board receives token:called events and getting an immediate explanation of the socket flow.
+I used CodeZero to explore, understand and navigate the QueueLess codebase during development.
+
+Development Activities:
+
+1. Repository Integration and Codebase Exploration
+- Added the saiaitkar/queueless repository to the CodeZero graph.
+- Used CodeZero to explore the project structure and dependencies.
+- Independently verified the folder structure in VS Code.
+- Outcome: Gained a better understanding of the project architecture.
+
+2. Function Search and Code Navigation
+- Searched for the bookToken function using CodeZero.
+- Located its implementation in backend/controllers/tokenController.js.
+- Independently checked the function in VS Code.
+- Outcome: Quickly identified the token-booking logic.
+
+3. Queue Logic Understanding
+- Read backend/services/queueService.js with CodeZero.
+- Explored how token positions and estimated waiting times are calculated.
+- Independently reviewed the implementation and related logic.
+- Outcome: Understood the queue calculation process.
+
+4. Real-Time Socket Communication
+- Asked CodeZero Chat how the display board receives token:called events.
+- Used its explanation to understand the Socket.IO event flow.
+- Independently checked the relevant socket and display-board code.
+- Outcome: Better understood real-time token updates.
+
+5. Code Understanding and Verification
+- Used CodeZero Chat to clarify unfamiliar functions and their relationships.
+- Cross-checked the explanations against the actual source code.
+- Outcome: Improved code understanding and made project navigation easier.
+
+### Limitations
+
+- **Internet Dependency**: Requires a stable internet connection.
+- **Waiting-Time Accuracy**: Estimated waiting times may vary.
+- **Server Availability**: Server downtime can interrupt services.
+- **Notification Delays**: Real-time notifications may be delayed.
+- **Staff Dependency**: Requires staff to update queue statuses correctly.
