@@ -146,3 +146,32 @@ All routes are under `/api`. 🔒 = needs `Authorization: Bearer <token>`.
 | GET | `/health` | anyone |
 
 Socket.IO events: clients emit `center:join` / `center:leave` with a center id; the server emits `queue:updated` (to a center), `token:announce` (display board), and `token:called` / `token:updated` (to the customer).
+
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Main Page
+![Main Page](screenshots/main1.png)
+![Main Page](screenshots/main2.png)
+![Main Page](screenshots/main3.png)
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/customerdashboard1.png)
+![Customer Dashboard](screenshots/customerdashboard2.png)
+
+### Staff Dashboard
+![Staff Dashboard](screenshots/staffdashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admindashboard.png)
+
+### Live screen
+![Live screen](screenshots/livescreen.png)
+
+### CodeZero
+![CodeZero](screenshots/code0chat.png)
+![CodeZero](screenshots/code0gitree.png)
+![CodeZero](screenshots/code0functions.png)
+![CodeZero](screenshots/code0graph.png)
